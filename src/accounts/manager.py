@@ -272,9 +272,7 @@ class AccountManager:
             if legacy_settings is UNREADABLE:
                 legacy_settings = None
             elif isinstance(legacy_settings, dict):
-                legacy_first_setup_done = bool(
-                    legacy_settings.get("first_setup_done")
-                )
+                legacy_first_setup_done = bool(legacy_settings.get("first_setup_done"))
 
             # Write per-account meta.json.
             meta_path = account_meta_path(aid)

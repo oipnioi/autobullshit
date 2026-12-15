@@ -18,13 +18,17 @@ class TestCliScheduling(unittest.TestCase):
         api.log = MagicMock()
         api._active_account_id = None
 
-        with patch("src.api.edge_profile_path", return_value="C:/tmp/profile"), \
-             patch("src.api.AccountMetaManager") as mock_meta_cls, \
-             patch("src.api.HistoryManager"), \
-             patch("src.api.DailySet"), \
-             patch("src.api.StatsManager"), \
-             patch("src.api.DriverManager"), \
-             patch("src.api.SearchEngine"):
+        with patch("src.api.edge_profile_path", return_value="C:/tmp/profile"), patch(
+            "src.api.AccountMetaManager"
+        ) as mock_meta_cls, patch("src.api.HistoryManager"), patch(
+            "src.api.DailySet"
+        ), patch(
+            "src.api.StatsManager"
+        ), patch(
+            "src.api.DriverManager"
+        ), patch(
+            "src.api.SearchEngine"
+        ):
             mock_meta_cls.return_value.get_dashboard_variant.return_value = "new"
             api._rebuild_account_context(account_id="acc_cli")
 
@@ -37,8 +41,12 @@ class TestCliScheduling(unittest.TestCase):
         api._session_counts = {"pc": 0, "mobile": 0, "cards": 0, "earn": 0, "quests": 0}
         api._daily_set_attempted = False
         api._visual_search_attempted = False
-        api.global_settings.get_star_prompt_state.return_value = {"star_prompt_status": "none"}
-        api.global_settings.register_successful_run.return_value = {"star_prompt_status": "none"}
+        api.global_settings.get_star_prompt_state.return_value = {
+            "star_prompt_status": "none"
+        }
+        api.global_settings.register_successful_run.return_value = {
+            "star_prompt_status": "none"
+        }
 
         def fake_main(pc, mobile=0, **kwargs):
             api._session_counts["pc"] += pc

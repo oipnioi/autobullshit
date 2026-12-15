@@ -24,7 +24,9 @@ class TestRegressions(unittest.TestCase):
                 json.dump({"first_setup_done": True}, f)
 
             mgr = AccountManager.__new__(AccountManager)
-            with patch("src.accounts.manager.account_meta_path", return_value=meta_file):
+            with patch(
+                "src.accounts.manager.account_meta_path", return_value=meta_file
+            ):
                 self.assertTrue(mgr._is_first_setup_done("acc1"))
 
     def test_daily_set_visual_search_status_methods(self):

@@ -31,6 +31,7 @@ class TestAutomationEdgeCases(unittest.TestCase):
     def test_visual_search_no_results_on_search_url_retries_mission_url(self):
         engine = SearchEngine(logger=MagicMock(), history=None)
         driver = MagicMock()
+        driver.current_url = "https://www.bing.com/rewards/mission"
 
         attempted_urls = []
 
@@ -38,9 +39,9 @@ class TestAutomationEdgeCases(unittest.TestCase):
             attempted_urls.append(url)
             return "no results" if len(attempted_urls) == 1 else "done"
 
-        engine._attempt_visual_search = fake_attempt
-
-        with patch("src.search.engine.time.sleep"), patch(
+        with patch.object(
+            engine, "_attempt_visual_search", side_effect=fake_attempt
+        ), patch("src.search.engine.time.sleep"), patch(
             "src.search.engine.HumanBehavior"
         ):
             ok = engine.perform_visual_search(

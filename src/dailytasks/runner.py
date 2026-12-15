@@ -8,7 +8,6 @@ module just decides which sections exist, classifies their cards, and loops.
 """
 
 from ..accounts.settings import UNREADABLE, _read_json, _write_json
-import os
 import random
 import time
 from datetime import date

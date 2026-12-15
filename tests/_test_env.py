@@ -9,6 +9,7 @@ if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
 os.environ["USERPROFILE"] = os.path.join(_TESTS_DIR, ".tmp_appdata")
+os.environ["HOME"] = os.path.join(_TESTS_DIR, ".tmp_appdata")
 
 
 def ensure_stub_modules():
@@ -40,43 +41,51 @@ def ensure_stub_modules():
     ):
         if mod_name not in sys.modules:
             mod = types.ModuleType(mod_name)
-            mod.__path__ = []
+            setattr(mod, "__path__", [])
             if mod_name == "requests":
+
                 class RequestException(Exception):
                     pass
-                mod.RequestException = RequestException
-                mod.get = MagicMock()
-                mod.post = MagicMock()
+
+                setattr(mod, "RequestException", RequestException)
+                setattr(mod, "get", MagicMock())
+                setattr(mod, "post", MagicMock())
             elif mod_name == "requests.exceptions":
-                mod.RequestException = sys.modules["requests"].RequestException
+                setattr(
+                    mod, "RequestException", sys.modules["requests"].RequestException
+                )
             elif mod_name == "selenium.webdriver.edge.options":
-                mod.Options = MagicMock
+                setattr(mod, "Options", MagicMock)
             elif mod_name == "selenium.webdriver.edge.service":
-                mod.Service = MagicMock
+                setattr(mod, "Service", MagicMock)
             elif mod_name == "selenium.webdriver.common.by":
-                mod.By = MagicMock()
+                setattr(mod, "By", MagicMock())
             elif mod_name == "selenium.webdriver.common.keys":
-                mod.Keys = MagicMock()
+                setattr(mod, "Keys", MagicMock())
             elif mod_name == "selenium.webdriver.common.action_chains":
-                mod.ActionChains = MagicMock
+                setattr(mod, "ActionChains", MagicMock)
             elif mod_name == "selenium.webdriver.common.actions.action_builder":
-                mod.ActionBuilder = MagicMock
+                setattr(mod, "ActionBuilder", MagicMock)
             elif mod_name == "selenium.webdriver.common.actions.pointer_input":
-                mod.PointerInput = MagicMock
+                setattr(mod, "PointerInput", MagicMock)
             elif mod_name == "selenium.webdriver.support.ui":
-                mod.WebDriverWait = MagicMock
+                setattr(mod, "WebDriverWait", MagicMock)
             elif mod_name == "selenium.webdriver.support.expected_conditions":
-                mod.presence_of_element_located = MagicMock()
-                mod.element_to_be_clickable = MagicMock()
-                mod.visibility_of_element_located = MagicMock()
+                setattr(mod, "presence_of_element_located", MagicMock())
+                setattr(mod, "element_to_be_clickable", MagicMock())
+                setattr(mod, "visibility_of_element_located", MagicMock())
             elif mod_name == "selenium.common.exceptions":
+
                 class WebDriverException(Exception):
                     pass
+
                 class TimeoutException(WebDriverException):
                     pass
+
                 class NoSuchElementException(WebDriverException):
                     pass
-                mod.WebDriverException = WebDriverException
-                mod.TimeoutException = TimeoutException
-                mod.NoSuchElementException = NoSuchElementException
+
+                setattr(mod, "WebDriverException", WebDriverException)
+                setattr(mod, "TimeoutException", TimeoutException)
+                setattr(mod, "NoSuchElementException", NoSuchElementException)
             sys.modules[mod_name] = mod
