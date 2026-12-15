@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   linting:
@@ -42,3 +43,8 @@ jobs:
     - name: Run MyPy
       run: |
         mypy .
+
+    # unit tests
+    - name: Run Unit Tests
+      run: |
+        python -m unittest discover -s tests -v

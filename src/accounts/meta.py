@@ -1,9 +1,9 @@
 """Per-account metadata persistence (first_setup_done, schedule)."""
 
-import json
 import os
 
 from ..config import account_dir, account_meta_path
+from .settings import UNREADABLE, _read_json, _write_json
 
 DEFAULT_ACCOUNT_SCHEDULE = {
     # Master toggle for this account's scheduled headless run.
@@ -35,14 +35,6 @@ DEFAULT_DASHBOARD_VARIANT = "auto"
 def default_account_schedule():
     """Return a fresh copy of the default per-account schedule."""
     return dict(DEFAULT_ACCOUNT_SCHEDULE)
-
-
-from .settings import UNREADABLE, _read_json as _settings_read_json, _write_json
-
-
-def _read_json(path, default):
-    data = _settings_read_json(path, default)
-    return default if data is UNREADABLE else data
 
 
 class AccountMetaManager:
@@ -77,6 +69,8 @@ class AccountMetaManager:
             return defaults
 
         meta = _read_json(self.path, None)
+        if meta is UNREADABLE:
+            return defaults
         if not isinstance(meta, dict):
             try:
                 self.save_meta(defaults)

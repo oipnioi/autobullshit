@@ -120,14 +120,10 @@ class AccountManager:
         Check whether the account meta marks first setup done.
         """
         meta_path = account_meta_path(account_id)
-        if not os.path.exists(meta_path):
+        data = _read_json(meta_path, {})
+        if data is UNREADABLE or not isinstance(data, dict):
             return False
-        try:
-            with open(meta_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                return bool(isinstance(data, dict) and data.get("first_setup_done"))
-        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
-            return False
+        return bool(data.get("first_setup_done"))
 
     # ---- Mutations ----------------------------------------------------
 
@@ -272,22 +268,17 @@ class AccountManager:
             # Lift legacy "first_setup_done" into the new per-account meta.json.
             legacy_settings_path = os.path.join(APP_DIR, "settings.json")
             legacy_first_setup_done = False
-            legacy_settings = None
-            if os.path.exists(legacy_settings_path):
-                try:
-                    with open(legacy_settings_path, "r", encoding="utf-8") as f:
-                        legacy_settings = json.load(f)
-                    if isinstance(legacy_settings, dict):
-                        legacy_first_setup_done = bool(
-                            legacy_settings.get("first_setup_done")
-                        )
-                except (json.JSONDecodeError, UnicodeDecodeError, OSError):
-                    legacy_settings = None
+            legacy_settings = _read_json(legacy_settings_path, None)
+            if legacy_settings is UNREADABLE:
+                legacy_settings = None
+            elif isinstance(legacy_settings, dict):
+                legacy_first_setup_done = bool(
+                    legacy_settings.get("first_setup_done")
+                )
 
             # Write per-account meta.json.
             meta_path = account_meta_path(aid)
-            with open(meta_path, "w", encoding="utf-8") as f:
-                json.dump({"first_setup_done": legacy_first_setup_done}, f, indent=4)
+            _write_json(meta_path, {"first_setup_done": legacy_first_setup_done})
 
             # Strip the legacy key from global settings and persist
             # (preserve hide_browser which still lives at the global layer).

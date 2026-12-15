@@ -1,4 +1,4 @@
-tests/
+tests/.tmp_appdata/
 cleaner/
 __pycache__/
 dist/

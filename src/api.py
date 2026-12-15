@@ -531,7 +531,8 @@ class AutoRewarderAPI:
 
     def load_driver_in_background(self):
         """Warmup the WebDriver download, only if an account is selected."""
-        if (getattr(self, "_active_account_id", None) or self.account_manager.current_id()) is None:
+        active_id = getattr(self, "_active_account_id", None)
+        if (active_id or self.account_manager.current_id()) is None:
             # Nothing to warm up; empty state.
             if self._webview_window:
                 self._webview_window.evaluate_js("stop_loader()")
@@ -564,6 +565,17 @@ class AutoRewarderAPI:
     def check_driver_status(self):
         """Return True while the driver warmup thread is active."""
         return self.is_driver_loading
+
+    def stop_driver(self):
+        """Signal any active run to stop and quit the active WebDriver if present."""
+        self._stop_event.set()
+        driver = getattr(self, "_driver", None)
+        if driver is not None:
+            try:
+                driver.quit()
+            except Exception:
+                pass
+            self._driver = None
 
     # ------------------------------------------------------------------
     # Exposed to JS: global settings
@@ -1888,6 +1900,7 @@ class AutoRewarderAPI:
             self.log(f"[ERROR] Could not start the browser: {e}")
             if policy_applied:
                 edge_policy.restore_value(previous_policy)
+            self._run_lock.release()
             return False
 
         try:
@@ -2495,7 +2508,8 @@ class AutoRewarderAPI:
             )
             run_context = "scheduled"
 
-        if (getattr(self, "_active_account_id", None) or self.account_manager.current_id()) is None:
+        active_id = getattr(self, "_active_account_id", None)
+        if (active_id or self.account_manager.current_id()) is None:
             self.log("[ERROR] No account selected. Add one via the dropdown.")
             if self._webview_window:
                 self._webview_window.evaluate_js("enable_start_button()")
