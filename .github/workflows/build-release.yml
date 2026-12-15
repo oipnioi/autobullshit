@@ -1,0 +1,162 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: 'Create a GitHub Release with built artifacts'
+        required: false
+        default: false
+        type: boolean
+      release_tag:
+        description: 'Tag name when creating a manual release (e.g. v4.4.1)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          grep -vE '^(PyGObject|PySide6)' requirements.txt > /tmp/requirements-ci.txt
+          pip install -r /tmp/requirements-ci.txt
+          pip install black==26.3.1 flake8==7.3.0 mypy==1.9.0 types-requests
+
+      - name: Run Black
+        run: black . --check
+
+      - name: Run Flake8
+        run: flake8 .
+
+      - name: Run MyPy
+        run: mypy .
+
+      - name: Run Unit Tests
+        run: python -m unittest discover -s tests -v
+
+  build-windows:
+    needs: quality-gate
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          Get-Content requirements.txt | Where-Object { $_ -notmatch '^(PyGObject|PySide6)' } | Set-Content requirements-win.txt
+          pip install -r requirements-win.txt
+          pip install pyinstaller
+
+      - name: Build Portable Windows ZIP
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean AutoRewarder_Portable.spec
+          New-Item -ItemType Directory -Force -Path staging_portable/config | Out-Null
+          Copy-Item dist/AutoRewarder.exe staging_portable/
+          Compress-Archive -Path staging_portable/* -DestinationPath AutoRewarder-windows.zip -Force
+          Remove-Item -Recurse -Force build, dist, staging_portable
+
+      - name: Build Windows Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean AutoRewarder.spec
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y
+          }
+          & $iscc AutoRewarder.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-artifacts
+          path: |
+            AutoRewarder-windows.zip
+            dist/AutoRewarder-Setup.exe
+
+  build-linux:
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Linux system & Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2-dev libgirepository1.0-dev pkg-config gir1.2-ayatanaappindicator3-0.1 || \
+            sudo apt-get install -y libcairo2-dev libgirepository-2.0-dev pkg-config gir1.2-ayatanaappindicator3-0.1
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build Linux Tarball
+        run: |
+          pyinstaller --noconfirm --clean AutoRewarder_Portable.spec
+          mkdir -p staging_linux/config
+          cp dist/AutoRewarder staging_linux/
+          tar -czf AutoRewarder-linux.tar.gz -C staging_linux .
+
+      - name: Upload Linux Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-artifacts
+          path: AutoRewarder-linux.tar.gz
+
+  release:
+    needs: [build-windows, build-linux]
+    if: >-
+      always() &&
+      needs.build-windows.result == 'success' &&
+      (startsWith(github.ref, 'refs/tags/v') ||
+       (github.event_name == 'workflow_dispatch' && inputs.create_release == true))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-artifacts
+          path: release-assets
+
+      - name: Download Linux Artifacts (if built)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: linux-artifacts
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag != '' && inputs.release_tag || github.ref_name }}
+          files: release-assets/*
+          generate_release_notes: true
