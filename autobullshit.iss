@@ -106,7 +106,7 @@ begin
          '• Windows 10 or later' + #13#10 +
          '• Microsoft Edge' + #13#10 +
          '• .NET Framework 4.8 or higher' + #13#10#13#10 +
-         'After installation, you can access the User Guide on GitHub.',
+         'After installation, see USER_GUIDE.md for usage instructions.',
          mbInformation, MB_OK);
 end;
 

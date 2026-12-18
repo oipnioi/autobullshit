@@ -88,6 +88,7 @@ jobs:
           }
           & $iscc autobullshit.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item dist/autobullshit-Setup.exe autobullshit-Setup.exe -Force
 
       - name: Upload Windows Artifacts
         uses: actions/upload-artifact@v4
@@ -95,12 +96,11 @@ jobs:
           name: windows-artifacts
           path: |
             autobullshit-windows.zip
-            dist/autobullshit-Setup.exe
+            autobullshit-Setup.exe
 
   build-linux:
     needs: quality-gate
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -112,8 +112,8 @@ jobs:
       - name: Install Linux system & Python dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libcairo2-dev libgirepository1.0-dev pkg-config gir1.2-ayatanaappindicator3-0.1 || \
-            sudo apt-get install -y libcairo2-dev libgirepository-2.0-dev pkg-config gir1.2-ayatanaappindicator3-0.1
+          sudo apt-get install -y libcairo2-dev libgirepository-2.0-dev pkg-config gir1.2-ayatanaappindicator3-0.1 libglib2.0-dev python3-dev
+          pkg-config --modversion girepository-2.0
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
 
@@ -148,15 +148,21 @@ jobs:
           path: release-assets
 
       - name: Download Linux Artifacts (if built)
+        if: needs.build-linux.result == 'success'
         uses: actions/download-artifact@v4
-        continue-on-error: true
         with:
           name: linux-artifacts
           path: release-assets
+
+      - name: Verify Release Assets
+        run: |
+          ls -lh release-assets
+          test -s release-assets/autobullshit-windows.zip
+          test -s release-assets/autobullshit-Setup.exe
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.release_tag != '' && inputs.release_tag || github.ref_name }}
-          files: release-assets/*
+          files: release-assets/**/*
           generate_release_notes: true
