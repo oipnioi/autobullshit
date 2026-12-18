@@ -5,12 +5,12 @@ from tests._test_env import ensure_stub_modules
 
 ensure_stub_modules()
 
-from src.api import AutoRewarderAPI  # noqa: E402
+from src.api import AutoBullshitAPI  # noqa: E402
 
 
 class TestSettingsApi(unittest.TestCase):
     def _make_api(self):
-        api = AutoRewarderAPI.__new__(AutoRewarderAPI)
+        api = AutoBullshitAPI.__new__(AutoBullshitAPI)
         api.account_manager = MagicMock()
         api.account_manager.exists.return_value = True
         api.account_manager.get.return_value = {"id": "acc1", "label": "Test"}
@@ -63,6 +63,18 @@ class TestSettingsApi(unittest.TestCase):
         mock_meta.set_schedule.assert_called_once()
         saved = mock_meta.set_schedule.call_args[0][0]
         self.assertIsNone(saved["last_triggered_date"])
+
+    def test_rebrand_removes_upstream_repo_and_update_checks(self):
+        import src.config as cfg
+        import src.utils as utils
+
+        api = self._make_api()
+        info = api.get_app_info()
+        self.assertEqual(set(info.keys()), {"version", "app_dir", "platform"})
+        self.assertNotIn("repo_url", info)
+        self.assertFalse(hasattr(cfg, "REPO"))
+        self.assertTrue(cfg.APP_DIR.endswith("autobullshit"))
+        self.assertFalse(hasattr(utils, "check_for_updates"))
 
 
 if __name__ == "__main__":

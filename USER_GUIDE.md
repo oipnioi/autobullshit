@@ -1,6 +1,6 @@
-# AutoRewarder — User Guide
+# autobullshit — User Guide
 
-Welcome! This guide will help you get started with AutoRewarder and explain all its features. No programming knowledge required.
+Welcome! This guide will help you get started with autobullshit and explain all its features. No programming knowledge required.
 
 > [!NOTE]
 > **For screenshots and demo, see the [Screenshots & Demo](README.md#screenshots--demo) section in the README.**
@@ -13,7 +13,7 @@ Welcome! This guide will help you get started with AutoRewarder and explain all 
 - [Installation](#installation)
 - [First Run & Setup](#first-run--setup)
 
-### Using AutoRewarder
+### Using autobullshit
 - [Starting a Session](#starting-a-session)
 - [Daily tasks only](#daily-tasks-only)
 - [Visual Search](#visual-search)
@@ -46,7 +46,7 @@ Welcome! This guide will help you get started with AutoRewarder and explain all 
 
 ## Installation
 
-AutoRewarder is available for Windows (installer and portable) and Linux.
+autobullshit is available for Windows (installer and portable) and Linux.
 
 For download links and installation instructions, please refer to the [Installation](README.md#installation) section in the README.
 
@@ -54,7 +54,7 @@ For download links and installation instructions, please refer to the [Installat
 
 ## First Run & Setup
 
-On first launch, AutoRewarder starts with no accounts. You will see an empty state with a **Create your first account** button (or use **Add account** from the header).
+On first launch, autobullshit starts with no accounts. You will see an empty state with a **Create your first account** button (or use **Add account** from the header).
 
 ### What is First Setup?
 
@@ -109,23 +109,23 @@ Adding another account is slightly different, so please follow these steps:
 
 ### Starting a Session
 
-1. Open AutoRewarder
+1. Open autobullshit
 2. Select an account from the dropdown
 3. Set PC and Mobile query counts (PC 0-130, Mobile 0-99). Set one to 0 to skip it. Your preferred search limits are saved automatically and will load on your next launch.
 4. *(Optional)* Toggle **"Advanced scheduling"** to spread searches across a longer duration (see [Scheduled runs](#scheduled-runs) for details)
 5. *(Optional)* Configure the minimum and maximum delay between manual searches (see [Manual Search Delays](#manual-search-delays) for details)
 6. *(Optional)* Toggle **"Daily tasks only"** to skip searches and only collect dashboard click-through tasks
 7. Click the **"Start run"** button
-8. Watch the status indicator show that AutoRewarder is working
+8. Watch the status indicator show that autobullshit is working
 9. The terminal-like window below shows what's happening in real-time
 10. To interrupt the run at any time, click the **"Stop"** button — the browser will close cleanly and no orphan processes are left behind
 
 > [!TIP]
-> Closing the main window sends AutoRewarder to the system tray. Use the tray icon to reopen the window or choose **Exit** to fully close the app.
+> Closing the main window sends autobullshit to the system tray. Use the tray icon to reopen the window or choose **Exit** to fully close the app.
 
 ### What's Happening?
 
-- AutoRewarder opens Microsoft Edge (you can see it if hide-browser is off)
+- autobullshit opens Microsoft Edge (you can see it if hide-browser is off)
 - It performs random searches from a built-in list of +10k real search queries (from a google-trends dataset) or from your own LLM provider (if enabled)
 - Each search has human-like delays and behavior
 - It runs the PC phase first, then the Mobile phase (iPhone emulation)
@@ -137,7 +137,7 @@ Adding another account is slightly different, so please follow these steps:
 - The process continues until all searches are complete, or until you click **Stop**
 - You'll see updates in the log window
 
-If a new version is available, AutoRewarder can show an update notification and a download link.
+If a new version is available, autobullshit can show an update notification and a download link.
 
 ### Daily tasks only
 
@@ -165,7 +165,7 @@ The visual-search flow is designed to:
 - You can start another session or close the app
 - Your search history is saved automatically
 - If you stopped the run via **Stop**, partial progress is kept (whatever searches and daily-task clicks already happened are credited as usual)
-- Closing the window sends AutoRewarder to the system tray; use the tray icon to reopen or **Exit** to fully close the app
+- Closing the window sends autobullshit to the system tray; use the tray icon to reopen or **Exit** to fully close the app
 
 ---
 
@@ -201,7 +201,7 @@ In **Settings → General**, you can configure the random delay between manual s
 - Allowed values range from **0 to 1,800 seconds**
 - The default range is **4–10 seconds**
 
-For each search, AutoRewarder randomly selects a delay between the configured minimum and maximum values. This allows you to make manual search runs faster or spread them out more gradually.
+For each search, autobullshit randomly selects a delay between the configured minimum and maximum values. This allows you to make manual search runs faster or spread them out more gradually.
 
 The values are saved in the application settings and reused during future manual runs.
 
@@ -210,7 +210,7 @@ The values are saved in the application settings and reused during future manual
 
 ### Force daily tasks & visual search
 
-AutoRewarder records, per account and per day, that the Daily Set and the Visual Search have been done, so a second run of the same day skips them. Two toggles in the **Daily tasks** section of the Settings window let you override that record:
+autobullshit records, per account and per day, that the Daily Set and the Visual Search have been done, so a second run of the same day skips them. Two toggles in the **Daily tasks** section of the Settings window let you override that record:
 
 - **Force daily tasks:** runs the Daily Set and More Activities even when today is already marked as done. Cards that are genuinely complete are still skipped by the card-level detection, so a forced run on a real already-done day just confirms the state.
 - **Force visual search:** runs the visual search even when today is already marked as done. A different image is picked each time, so nothing is uploaded twice.
@@ -219,24 +219,24 @@ Both are **off by default**, which keeps the normal behaviour: what already ran 
 
 ### AI-generated search terms (LLM)
 
-By default, AutoRewarder draws its searches from a large built-in list of English queries. If you'd prefer searches that look natural in **your own language**, enable **"Generate search terms with AI (LLM)"** in the **Search terms** section of the Settings window and provide your own LLM API key (bring-your-own-key).
+By default, autobullshit draws its searches from a large built-in list of English queries. If you'd prefer searches that look natural in **your own language**, enable **"Generate search terms with AI (LLM)"** in the **Search terms** section of the Settings window and provide your own LLM API key (bring-your-own-key).
 
 - **Provider & model:** Choose OpenAI, OpenAI-compatible, Anthropic, or Google Gemini. Leave the model on **Default** to use a sensible model for that provider, or click the refresh button next to the model field: it asks the provider which models your key can use and lets you pick one from the list, so you can follow new releases without typing anything. **Custom…** still lets you enter a model id by hand.
-- **Base URL (OpenAI-compatible only):** Enter the endpoint URL for services that expose an OpenAI-style API (e.g. Groq, OpenRouter, or a local server) such as `https://api.example.com/v1`. Used for both query generation and model discovery. If the URL does not end in `/v1`, AutoRewarder appends it automatically.
+- **Base URL (OpenAI-compatible only):** Enter the endpoint URL for services that expose an OpenAI-style API (e.g. Groq, OpenRouter, or a local server) such as `https://api.example.com/v1`. Used for both query generation and model discovery. If the URL does not end in `/v1`, autobullshit appends it automatically.
 - **API key:** Paste a key from your chosen provider — the **Get an API key** link under the field opens the right page (OpenAI Platform, Anthropic Console or Google AI Studio). The key is stored locally in your `settings.json` (plain text) and is only sent to that provider to request queries or list its models — no personal data is shared.
-- **Language:** Leave **`auto`** to follow the language of the computer running AutoRewarder (detected automatically), or type a locale such as `fr-FR`, `it-IT`, or `en-US` to force one.
+- **Language:** Leave **`auto`** to follow the language of the computer running autobullshit (detected automatically), or type a locale such as `fr-FR`, `it-IT`, or `en-US` to force one.
 
-On each run, AutoRewarder asks the provider for a fresh batch of queries in your language. If generation fails for any reason — no key, an invalid key, an exceeded quota, or no internet — it falls back to the built-in list, so your run always completes.
+On each run, autobullshit asks the provider for a fresh batch of queries in your language. If generation fails for any reason — no key, an invalid key, an exceeded quota, or no internet — it falls back to the built-in list, so your run always completes.
 
 > [!NOTE]
 > Using an LLM provider may incur costs on your provider account, depending on their pricing. Query generation uses very few tokens per run.
 
 ### Autostart & Daily Run Time
-When enabled, AutoRewarder uses your operating system's native task scheduler (Windows Task Scheduler or Linux systemd) to launch headless runs in the background.
+When enabled, autobullshit uses your operating system's native task scheduler (Windows Task Scheduler or Linux systemd) to launch headless runs in the background.
 
 - **Independent Schedules:** You can set a specific **Daily run time** (HH:MM) for each account individually on its account page in Settings.
 - **Missed Run Catch-up:** If your computer is turned off or asleep during a scheduled time, the run is not lost. The system will automatically catch up and execute the task as soon as the computer is available again.
-- **Smart Deduplication:** If you manually start a run before a delayed catch-up task fires, AutoRewarder detects this and safely skips the scheduled run to prevent double execution.
+- **Smart Deduplication:** If you manually start a run before a delayed catch-up task fires, autobullshit detects this and safely skips the scheduled run to prevent double execution.
 
 To disable automated background runs, turn off **Enable Background Auto-Run** or disable scheduling for specific accounts.
 
@@ -249,10 +249,10 @@ Every account has its own page in Settings, listed under **Accounts** in the lef
 
 ### About
 
-The **About** section shows the installed version, lets you **check for updates** on demand, opens the folder where AutoRewarder keeps its data (profiles, `settings.json`, background logs) and links to the GitHub repository.
+The **About** section shows the installed version, lets you **check for updates** on demand, opens the folder where autobullshit keeps its data (profiles, `settings.json`, background logs) and links to the GitHub repository.
 
 ### System Tray & Application Exit
-By default, clicking the "X" on the main window sends AutoRewarder to the system tray. This allows the application to remain active for background tasks.
+By default, clicking the "X" on the main window sends autobullshit to the system tray. This allows the application to remain active for background tasks.
 
 - You can click the tray icon to reopen the interface, or right-click it and select **Exit** to fully terminate the process.
 - **Close to tray toggle:** If you prefer the application to completely shut down when you click the "X" button, disable the **"Close to tray"** option in the General Settings.
@@ -260,15 +260,15 @@ By default, clicking the "X" on the main window sends AutoRewarder to the system
 
 ### How to check if it's running or stop it (Task Manager)
 
-If the AutoRewarder window is open, the in-app **Stop** button is the cleanest way to halt a run — it closes the browser, kills the WebDriver, and leaves no orphan Edge processes behind.
+If the autobullshit window is open, the in-app **Stop** button is the cleanest way to halt a run — it closes the browser, kills the WebDriver, and leaves no orphan Edge processes behind.
 
 For background runs (Autostart or CLI mode) where there's no visible window, use Task Manager:
 
 **To check status or force stop:**
 1. Open **Task Manager** (`Ctrl + Shift + Esc`).
-2. Look for `AutoRewarder.exe` in the **Processes** tab.
+2. Look for `autobullshit.exe` in the **Processes** tab.
 3. If it's there, the bot is active.
-4. To stop the bot, right-click `AutoRewarder.exe` and select **End task**.
+4. To stop the bot, right-click `autobullshit.exe` and select **End task**.
 
 <img src="assets/screenshots/tasks.jpg" width="400">
 
@@ -304,9 +304,9 @@ You can use scheduling in two ways:
 
 ## Search History
 
-AutoRewarder keeps track of all searches it has performed.
+autobullshit keeps track of all searches it has performed.
 
-1. In the main AutoRewarder window, click **History** button
+1. In the main autobullshit window, click **History** button
 2. A new window opens showing:
    - **Date** — when the search was performed
    - **Time** — exact time
@@ -348,11 +348,11 @@ To view background logs, click **Background logs** in the Activity section of th
 ### ❌ Don'ts
 
 - Don't do all your searches in one quick burst. Rushing your searches can trigger the anti-fraud systems.
-- Don't manually interact with the AutoRewarder Edge profile while it is running (you can still use your main profile)
-- Don't use Bing while AutoRewarder is performing searches (it may be detected as unusual activity)
+- Don't manually interact with the autobullshit Edge profile while it is running (you can still use your main profile)
+- Don't use Bing while autobullshit is performing searches (it may be detected as unusual activity)
 - Don't force-close the app while a session is running
 - Don't modify files in runtime directories manually
-- Don't run multiple AutoRewarder instances simultaneously
+- Don't run multiple autobullshit instances simultaneously
 - Don't run multiple accounts at the same time
 - Don't run multiple accounts from the same IP address
 
@@ -367,7 +367,7 @@ To keep your accounts safe and avoid detection, we highly recommend following on
 
 ## Runtime Data
 
-AutoRewarder stores your settings, search history, logs, and account profiles in a dedicated data folder. Depending on your OS and whether you use a portable version, these files are located in different directories.
+autobullshit stores your settings, search history, logs, and account profiles in a dedicated data folder. Depending on your OS and whether you use a portable version, these files are located in different directories.
 
 If you need to access these files directly (e.g., for backup or troubleshooting), see the [Runtime Data](README.md#runtime-data) section in the README for paths and directory structures.
 
@@ -382,12 +382,12 @@ If you need to access these files directly (e.g., for backup or troubleshooting)
 - In **Settings**, open the affected account under **Accounts** and choose **Re-run setup**
 
 **`session not created: DevToolsActivePort file doesn't exist` / Edge failed to start:**
-- Close AutoRewarder and any Edge windows
+- Close autobullshit and any Edge windows
 - Kill all Edge and WebDriver processes:
   - **Windows:** Open Task Manager and end all `msedge.exe` processes (and `msedgedriver.exe` if present).
   - **Linux:** Run `pkill -f msedge` and `pkill -f msedgedriver` in your terminal.
 - Open Edge normally and complete any pending updates at `edge://settings/help`
-- Re-run AutoRewarder
+- Re-run autobullshit
 - If it still fails, open the account in **Settings** and choose **Re-run setup**
 
 **Application crashes on startup:**
@@ -414,14 +414,14 @@ If your issue isn't listed, please open an issue on GitHub.
 
 ## FAQ
 
-**Q: Is AutoRewarder safe?**
+**Q: Is autobullshit safe?**
 
-A: AutoRewarder is completely free of viruses and malware. The project is fully open-source, so you are welcome to inspect the code yourself. It also isolates its activity in a separate browser profile to protect your personal data.
+A: autobullshit is completely free of viruses and malware. The project is fully open-source, so you are welcome to inspect the code yourself. It also isolates its activity in a separate browser profile to protect your personal data.
 
 **Q: Will this ban my Microsoft Rewards account?**
 
 A: Microsoft Rewards' Terms of Service prohibit automation. Use at your own risk.
-AutoRewarder is designed to mimic human behavior using advanced scheduling, realistic search queries, and W3C Actions (Bezier curves, human-like typing) to reduce the risk of detection. However, there is always a possibility of account suspension if detected such as searching with Bing while AutoRewarder is running or running multiple sessions at the same time.
+autobullshit is designed to mimic human behavior using advanced scheduling, realistic search queries, and W3C Actions (Bezier curves, human-like typing) to reduce the risk of detection. However, there is always a possibility of account suspension if detected such as searching with Bing while autobullshit is running or running multiple sessions at the same time.
 
 **Q: How many searches can I do per day?**
 
@@ -433,15 +433,15 @@ A: First Setup creates a separate browser profile for each account. You only nee
 
 **Q: What if the app freezes?**
 
-A: You can force-close it (Ctrl+Alt+Delete → Task Manager → AutoRewarder → End Task). Your history/settings will be preserved.
+A: You can force-close it (Ctrl+Alt+Delete → Task Manager → autobullshit → End Task). Your history/settings will be preserved.
 
 **Q: Why doesn't the app close when I click X?**
 
-A: Closing the window sends AutoRewarder to the system tray so it can keep running. Use **Exit** in the tray menu to fully close the app.
+A: Closing the window sends autobullshit to the system tray so it can keep running. Use **Exit** in the tray menu to fully close the app.
 
 **Q: Can I run this on Mac or Linux?**
 
-A: AutoRewarder officially supports Windows (installer and portable) and Linux (standalone executable). You can download the pre-built archives for both platforms from the [Releases page](https://github.com/safarsin/AutoRewarder/releases/latest). macOS is not officially supported.
+A: autobullshit officially supports Windows (installer and portable) and Linux (standalone executable). You can download the pre-built archives for both platforms from the [Releases page](the Releases page). macOS is not officially supported.
 
 ---
 
@@ -449,4 +449,4 @@ A: AutoRewarder officially supports Windows (installer and portable) and Linux (
 
 **Version**: 4.4
 
-Enjoy using AutoRewarder! 🎉
+Enjoy using autobullshit! 🎉

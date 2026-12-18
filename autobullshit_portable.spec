@@ -18,7 +18,7 @@ else:
     hidden_imports += ['PySide6', 'gi']
 
 a = Analysis(
-    ['AutoRewarder.py'],
+    ['autobullshit.py'],
     pathex=[],
     binaries=[],
     datas=[('gui', 'gui'), ('assets', 'assets')] + collect_data_files('nlpaug'),
@@ -41,7 +41,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='AutoRewarder',
+    name='autobullshit',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

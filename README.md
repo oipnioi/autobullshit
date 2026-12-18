@@ -1,10 +1,8 @@
-# AutoRewarder
+# autobullshit
 
-![Stars](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/safarsin/023d6f9c9aa602f6afbb7f5c1e2fe9ee/raw/stars.json)
 
-![Downloads](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/safarsin/023d6f9c9aa602f6afbb7f5c1e2fe9ee/raw/downloads.json)
 
-An advanced, set-and-forget automation tool for Microsoft Rewards (supporting both the legacy and new dashboards). AutoRewarder performs Bing searches for PC and mobile point collection using a massive dataset of realistic queries (with optional, bring-your-own-key AI generation), completes Daily Sets and More Activities, includes Bing Visual Search tasks, and uses mathematically driven, human-like input simulation (W3C Actions, Bezier curves, smart scrolling and realistic keyboard typos).
+An advanced, set-and-forget automation tool for Microsoft Rewards (supporting both the legacy and new dashboards). autobullshit performs Bing searches for PC and mobile point collection using a massive dataset of realistic queries (with optional, bring-your-own-key AI generation), completes Daily Sets and More Activities, includes Bing Visual Search tasks, and uses mathematically driven, human-like input simulation (W3C Actions, Bezier curves, smart scrolling and realistic keyboard typos).
 
 Built with a robust Python/Selenium backend, it offers two modes of operation: a sleek HTML/CSS/JS frontend wrapped in a native window via pywebview, and a headless runner (CLI) for scheduled background runs and automation scripts. Packaged as a standalone application for Windows (installer and portable) and Linux, ensuring a seamless, cross-platform, plug-and-play experience.
 
@@ -41,15 +39,15 @@ Built with a robust Python/Selenium backend, it offers two modes of operation: a
 ## Installation
 
 **Windows (Installer):**
-Download `AutoRewarder-Setup.exe` from the [latest release](https://github.com/safarsin/AutoRewarder/releases/latest) and run it. The installer will verify all dependencies and install the app for you.
+Download `autobullshit-Setup.exe` from the [latest release](the Releases page) and run it. The installer will verify all dependencies and install the app for you.
 
 **Windows & Linux (Portable):**
-Download the archive for your platform from the [latest release](https://github.com/safarsin/AutoRewarder/releases/latest):
-- **Windows**: `AutoRewarder-windows.zip` (includes the `config` folder for portable use)
-- **Linux**: `AutoRewarder-linux.tar.gz`
+Download the archive for your platform from the [latest release](the Releases page):
+- **Windows**: `autobullshit-windows.zip` (includes the `config` folder for portable use)
+- **Linux**: `autobullshit-linux.tar.gz`
 
 - **On Windows:** Extract the archive to any folder and run the executable. All settings and profiles will be saved locally inside the included `config` folder.
-- **On Linux:** Extract the archive and run the executable. By default, settings and profiles are saved to the standard Linux directory (`~/.local/share/AutoRewarder`). If you prefer a portable setup, simply create a `config` folder next to the executable.
+- **On Linux:** Extract the archive and run the executable. By default, settings and profiles are saved to the standard Linux directory (`~/.local/share/autobullshit`). If you prefer a portable setup, simply create a `config` folder next to the executable.
 
 > **Note:** Because the portable version is a single-file build, it may take a few seconds longer to start up compared to the installed version while it unpacks core components. Once open, it works at full speed.
 
@@ -183,13 +181,13 @@ See the [Development Setup](#development-setup-for-developers) section.
 Everything is bundled — no Python, no libraries, no manual setup required.
 
 1. Download the build for your platform from the latest release:
-   - **Windows**: `AutoRewarder-Setup.exe` (installer) or `AutoRewarder-windows.zip` (portable)
-   - **Linux**: `AutoRewarder-linux.tar.gz` (standalone executable)
+   - **Windows**: `autobullshit-Setup.exe` (installer) or `autobullshit-windows.zip` (portable)
+   - **Linux**: `autobullshit-linux.tar.gz` (standalone executable)
 2. Install and run the app
 3. Add your first account and complete setup
 4. Set PC/Mobile counts and start a run
 
-> **Tip:** Closing the main window sends AutoRewarder to the system tray. Use the tray icon to reopen the window or choose **Exit** to fully close the app.
+> **Tip:** Closing the main window sends autobullshit to the system tray. Use the tray icon to reopen the window or choose **Exit** to fully close the app.
 
 For detailed guide, see [USER_GUIDE.md](USER_GUIDE.md)
 
@@ -215,13 +213,13 @@ For detailed guide, see [USER_GUIDE.md](USER_GUIDE.md)
     ```
 4. Run the app:
     ```bash
-    python AutoRewarder.py
+    python autobullshit.py
     ```
 ---
 
 ## CLI Usage
 
-For users who prefer the terminal or want to integrate the bot into custom scripts, a headless runner is available. It is the same engine used by the Start with Windows setting. You can call `AutoRewarder.py --headless` or run `AutoRewarder_CLI.py` directly (arguments are the same).
+For users who prefer the terminal or want to integrate the bot into custom scripts, a headless runner is available. It is the same engine used by the Start with Windows setting. You can call `autobullshit.py --headless` or run `autobullshit_cli.py` directly (arguments are the same).
 
 ### Available CLI Arguments
 
@@ -242,13 +240,13 @@ These arguments can be combined. Without `--account`, it runs every enabled sche
 
 ```bash
 # Run every enabled schedule (same as autostart)
-python AutoRewarder.py --headless
+python autobullshit.py --headless
 
 # Run a single account once with overrides
-python AutoRewarder.py --headless --account "Main" --pc 30 --mobile 20
+python autobullshit.py --headless --account "Main" --pc 30 --mobile 20
 
 # Force a re-run the same day
-python AutoRewarder.py --headless --account "Main" --pc 30 --force
+python autobullshit.py --headless --account "Main" --pc 30 --force
 ```
 
 ---
@@ -262,44 +260,44 @@ python AutoRewarder.py --headless --account "Main" --pc 30 --force
 
 **Build EXE (for installer creation):**
 ```bash
-pyinstaller --noconfirm --clean AutoRewarder.spec
+pyinstaller --noconfirm --clean autobullshit.spec
 ```
 
 **Build Portable EXE (Standalone Onefile):**
 ```bash
-pyinstaller --noconfirm --clean AutoRewarder_Portable.spec
+pyinstaller --noconfirm --clean autobullshit_portable.spec
 ```
 
 **Create Windows Installer:**
 ```bash
-"C:\Program Files (x86)\Inno Setup 6\iscc.exe" AutoRewarder.iss
+"C:\Program Files (x86)\Inno Setup 6\iscc.exe" autobullshit.iss
 ```
-Or use the Inno Setup IDE to open `AutoRewarder.iss` and compile it.
-Output: `dist/AutoRewarder-Setup.exe` (Installer) and `dist/AutoRewarder.exe` (Portable)
+Or use the Inno Setup IDE to open `autobullshit.iss` and compile it.
+Output: `dist/autobullshit-Setup.exe` (Installer) and `dist/autobullshit.exe` (Portable)
 
 ### Linux
 
 **Build Standalone Executable (onedirectory):**
 ```bash
-pyinstaller --noconfirm --clean AutoRewarder.spec
+pyinstaller --noconfirm --clean autobullshit.spec
 ```
-Output: `dist/AutoRewarder/` (directory with executable)
+Output: `dist/autobullshit/` (directory with executable)
 
 **Build Standalone Executable (onefile):**
 ```bash
-pyinstaller --noconfirm --clean AutoRewarder_Portable.spec
+pyinstaller --noconfirm --clean autobullshit_portable.spec
 ```
-Output: `dist/AutoRewarder` (single executable file)
+Output: `dist/autobullshit` (single executable file)
 
 > [!WARNING]
-> `onedirectory` and `onefile` builds output to the same `dist/AutoRewarder` path. Since Linux binaries have no extension, running both with `--noconfirm` will overwrite the previous artifact. Clean the `dist/` folder between builds.
+> `onedirectory` and `onefile` builds output to the same `dist/autobullshit` path. Since Linux binaries have no extension, running both with `--noconfirm` will overwrite the previous artifact. Clean the `dist/` folder between builds.
 
 ---
 
 ## Project Structure
 
 ```text
-AutoRewarder/
+autobullshit/
 ├── gui/
 │   ├── index.html             # Main window UI
 │   ├── history.html           # History view UI
@@ -343,12 +341,11 @@ AutoRewarder/
 │   │   └── card_js.py         # JS heuristics + CardStatus enum
 │   └── stats/                 # Per-account statistics
 │       └── manager.py         # StatsManager + points-balance scraper
-├── AutoRewarder.py            # Python backend and webview window
-├── AutoRewarder_CLI.py        # Headless runner (multi-account aware)
-├── AutoRewarder.spec          # PyInstaller build spec
-├── AutoRewarder_Portable.spec # Portable PyInstaller build spec
-├── AutoRewarder.iss           # Inno Setup installer script
-├── update_badges.py           # README badge data updater
+├── autobullshit.py            # Python backend and webview window
+├── autobullshit_cli.py        # Headless runner (multi-account aware)
+├── autobullshit.spec          # PyInstaller build spec
+├── autobullshit_portable.spec # Portable PyInstaller build spec
+├── autobullshit.iss           # Inno Setup installer script
 ├── .flake8                    # Flake8 linting configuration
 ├── .pre-commit-config.yaml    # Pre-commit hooks configuration
 ├── mypy.ini                   # MyPy static type checking configuration
@@ -371,12 +368,12 @@ If a `config` folder exists in the same directory as the executable, all data is
 
 **On Windows:**
 ```text
-%USERPROFILE%\AppData\Local\AutoRewarder
+%USERPROFILE%\AppData\Local\autobullshit
 ```
 
 **On Linux:**
 ```text
-~/.local/share/AutoRewarder
+~/.local/share/autobullshit
 ```
 
 Created files and folders:
@@ -454,8 +451,8 @@ You are responsible for your own usage.
 
 ## Contact
 
-- **[Issues](https://github.com/safarsin/AutoRewarder/issues)** — for bug reports, feature requests, and errors.
-- **[Discussions](https://github.com/safarsin/AutoRewarder/discussions)** — for questions, ideas, and general help.
+- **[Issues](autobullshit/issues)** — for bug reports, feature requests, and errors.
+- **[Discussions](autobullshit/discussions)** — for questions, ideas, and general help.
 
 ---
 
@@ -463,4 +460,3 @@ You are responsible for your own usage.
 
 If you found this project helpful and would like to support it, you can buy me a coffee here:
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/safarsin)

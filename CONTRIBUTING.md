@@ -1,6 +1,6 @@
-# Contributing to AutoRewarder
+# Contributing to autobullshit
 
-Thank you for your interest in helping improve AutoRewarder! Whether you want to write code, improve datasets, or report bugs, your contributions are highly appreciated.
+Thank you for your interest in helping improve autobullshit! Whether you want to write code, improve datasets, or report bugs, your contributions are highly appreciated.
 
 ## Where to Start? (Good First Issues)
 
@@ -10,7 +10,7 @@ If you find an issue you'd like to work on, just leave a comment saying "I'd lik
 
 ## Contributing Localized Datasets
 
-Currently, the tool uses a generic dataset [`queries.json`](https://github.com/safarsin/AutoRewarder/blob/main/assets/queries.json), but to make the automation look as natural as possible, we are collecting **Region & Language-specific search queries**. Having localized datasets helps reduce detection risks and improves the tool for everyone.
+Currently, the tool uses a generic dataset [`queries.json`](assets/queries.json), but to make the automation look as natural as possible, we are collecting **Region & Language-specific search queries**. Having localized datasets helps reduce detection risks and improves the tool for everyone.
 
 ## How to Contribute
 
@@ -46,7 +46,7 @@ If you know how to use Git, this is the preferred method. You'll automatically g
 If you don't want to mess with JSON or Pull Requests, you can still help!
 
 1. Create a simple `.txt` file with one search query per line.
-2. Simply attach your `.txt` file to the comments of our **[Discussion](https://github.com/safarsin/AutoRewarder/discussions/59)**.
+2. Simply attach your `.txt` file to the project repository.
 3. I'll format it into JSON, add it to the project, and manually add you to the contributors list.
 
 Every query counts, even if you add just 100-500 new lines!

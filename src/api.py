@@ -14,14 +14,13 @@ import threading
 import webbrowser
 
 # `webview` (pywebview) is imported lazily inside `open_history_window` — the
-# only method that needs it — so AutoRewarder_CLI.py can import
-# AutoRewarderAPI and run headless without dragging in pywebview or its
+# only method that needs it — so autobullshit_cli.py can import
+# AutoBullshitAPI and run headless without dragging in pywebview or its
 # display-layer requirements.
 
 from .config import (
     APP_DIR,
     GUI_DIR,
-    REPO,
     CURRENT_VERSION,
     JSON_FILE_PATH,
     LOG_FILE_PATH,
@@ -31,7 +30,6 @@ from .config import (
     status_path,
     stats_path,
 )
-from .utils import check_for_updates
 from .accounts import (
     AccountManager,
     AccountMetaManager,
@@ -54,12 +52,12 @@ from .stats import (
 AUTOSTART_TIME = "09:00"
 
 # Naming prefix for the OS-level scheduled task / systemd unit. Each
-# account gets its own task: AutoRewarder.<account_id> on Windows,
-# autorewarder-<account_id>.{service,timer} on Linux. The unsuffixed
+# account gets its own task: autobullshit.<account_id> on Windows,
+# autobullshit-<account_id>.{service,timer} on Linux. The unsuffixed
 # names (without account_id) are reserved as legacy markers from the
 # previous single-task design and only cleaned up, never created.
-_AUTOSTART_TASK_NAME = "AutoRewarder"
-_SYSTEMD_UNIT_NAME = "autorewarder"
+_AUTOSTART_TASK_NAME = "autobullshit"
+_SYSTEMD_UNIT_NAME = "autobullshit"
 
 # Default min/max delay for normal manual searches, in seconds.
 DEFAULT_SEARCH_DELAY = (4.0, 10.0)
@@ -75,9 +73,9 @@ def _normalize_run_time(value):
     return AUTOSTART_TIME
 
 
-class AutoRewarderAPI:
+class AutoBullshitAPI:
     """
-    Core API class for AutoRewarder.
+    Core API class for autobullshit.
 
     Bridges the pywebview GUI and the Selenium automation. Multi-account aware:
     the driver, history, daily-set, and meta managers are rebuilt whenever the
@@ -87,7 +85,6 @@ class AutoRewarderAPI:
     def __init__(self):
         self._webview_window = None
         self._driver_loader_thread_started = False
-        self._update_check_started = False
         # Single-instance secondary windows: reused (and reloaded) instead of
         # stacking a new window on every open, which can leave the webview
         # backend rendering a blank window after a few opens.
@@ -156,7 +153,7 @@ class AutoRewarderAPI:
         self._migrate_legacy_autostart()
 
         # Scheduled runs are driven by the OS autostart entry which launches
-        # `AutoRewarder.py --headless` → `AutoRewarder_CLI.main()`. No in-app
+        # `autobullshit.py --headless` → `autobullshit_cli.main()`. No in-app
         # daemon thread.
 
     # ------------------------------------------------------------------
@@ -206,7 +203,6 @@ class AutoRewarderAPI:
             window: The webview window to attach.
         """
         self._webview_window = window
-        self.start_update_check()
 
         if not self._driver_loader_thread_started:
             self._driver_loader_thread_started = True
@@ -362,53 +358,6 @@ class AutoRewarderAPI:
         y = max(sy, min(main_y, sy + sh - win_h))
         return x, y
 
-    def start_update_check(self):
-        """Start a one-time background update check."""
-        if self._update_check_started:
-            return
-        self._update_check_started = True
-        threading.Thread(target=self.run_update_check, daemon=True).start()
-
-    def run_update_check(self):
-        """Check for updates and notify the UI when a newer version exists."""
-        try:
-            needs_update, latest_version = check_for_updates(logger=self.log)
-        except Exception as e:
-            self.log(f"[ERROR] Error checking for updates: {e}")
-            return
-
-        if not needs_update or not latest_version:
-            return
-        if not self._webview_window:
-            return
-
-        url = f"https://github.com/{REPO}/releases/latest"
-        msg = (
-            f"Update available: {latest_version} (current {CURRENT_VERSION}).\n"
-            f"Link added to the log area. "
-            f"Please download the latest version for better performance and "
-            f"to avoid potential issues due to Microsoft updates."
-        )
-
-        # Structured call into JS: the text, the link label and the URL are
-        # each passed as plain arguments (via json.dumps), and update_log_link
-        # builds the <a> element with createElement/textContent — no HTML
-        # parsing, so nothing user-controllable can inject markup.
-        try:
-            self._webview_window.evaluate_js(
-                "update_log_link("
-                f"{json.dumps(f'New version {latest_version} available.')}, "
-                f"{json.dumps('Click here to download')}, "
-                f"{json.dumps(url)})"
-            )
-        except Exception as e:
-            self.log(f"[ERROR] Error displaying update link: {e}")
-
-        try:
-            self._webview_window.evaluate_js(f"alert({json.dumps(msg)})")
-        except Exception as e:
-            self.log(f"[ERROR] Error displaying update alert: {e}")
-
     @staticmethod
     def _clean_pyinstaller_env():
         """Return a copy of os.environ with PyInstaller's _MEI overrides stripped."""
@@ -446,7 +395,7 @@ class AutoRewarderAPI:
                 env = self._clean_pyinstaller_env()
 
                 # start_new_session=True ensures the browser process survives
-                # even if the user closes AutoRewarder immediately after clicking a link.
+                # even if the user closes autobullshit immediately after clicking a link.
                 subprocess.Popen(
                     [command, url],
                     stdout=subprocess.DEVNULL,
@@ -473,7 +422,6 @@ class AutoRewarderAPI:
         return {
             "version": CURRENT_VERSION,
             "app_dir": APP_DIR,
-            "repo_url": f"https://github.com/{REPO}",
             "platform": platform.system(),
         }
 
@@ -504,30 +452,6 @@ class AutoRewarderAPI:
         except Exception as e:
             self.log(f"[ERROR] Could not open the data folder: {e}")
             return False
-
-    def check_updates_now(self):
-        """
-        Check GitHub for a newer release on demand (About panel button).
-
-        Unlike the launch-time check, the result is returned to the caller
-        instead of being pushed into the activity log.
-
-        Returns:
-            dict: {ok, update_available, latest, current, url}. `ok` is False
-                when GitHub could not be reached; `latest` is None then.
-        """
-        try:
-            needs_update, latest = check_for_updates(logger=self.log)
-        except Exception as e:
-            self.log(f"[ERROR] Error checking for updates: {e}")
-            needs_update, latest = False, None
-        return {
-            "ok": latest is not None,
-            "update_available": bool(needs_update and latest),
-            "latest": latest,
-            "current": CURRENT_VERSION,
-            "url": f"https://github.com/{REPO}/releases/latest",
-        }
 
     def load_driver_in_background(self):
         """Warmup the WebDriver download, only if an account is selected."""
@@ -713,15 +637,6 @@ class AutoRewarderAPI:
         except Exception as e:
             self.log(f"[WARNING] Failed to save manual search delay: {e}")
             return False
-
-    def get_star_prompt_state(self):
-        return self.global_settings.get_star_prompt_state()
-
-    def postpone_star_prompt(self):
-        return self.global_settings.postpone_star_prompt()
-
-    def disable_star_prompt(self):
-        return self.global_settings.disable_star_prompt()
 
     # ------------------------------------------------------------------
     # Exposed to JS: LLM-generated search terms + locale
@@ -986,8 +901,8 @@ class AutoRewarderAPI:
 
         Recognised sources:
           * Fire-on-login: HKCU Run (Windows) / .desktop (Linux)
-          * Single-task daily scheduler: schtasks `AutoRewarder` /
-            systemd `autorewarder.timer` (v3.3 single-task design)
+          * Single-task daily scheduler: schtasks `autobullshit` /
+            systemd `autobullshit.timer` (v3.3 single-task design)
         """
         system = platform.system()
         if system == "Windows":
@@ -1116,7 +1031,7 @@ class AutoRewarderAPI:
                 whether the app is frozen (packaged) or running in development mode.
         """
         # Frozen build: call the bundled exe with --headless --account <id>.
-        # PyInstaller's `console=False` in AutoRewarder.spec means the exe
+        # PyInstaller's `console=False` in autobullshit.spec means the exe
         # itself has no console, so this fires silently.
         if getattr(sys, "frozen", False):
             return f'"{sys.executable}" --headless --account {account_id}'
@@ -1131,7 +1046,7 @@ class AutoRewarderAPI:
             candidate = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
             if os.path.exists(candidate):
                 python_exe = candidate
-        entry = os.path.join(BASE_DIR, "AutoRewarder.py")
+        entry = os.path.join(BASE_DIR, "autobullshit.py")
         return f'"{python_exe}" "{entry}" --headless --account {account_id}'
 
     # ---- Per-account OS-task naming -----------------------------------
@@ -1156,14 +1071,14 @@ class AutoRewarderAPI:
     def _legacy_linux_autostart_path(self):
         """Old .desktop autostart path — kept only for migration cleanup."""
         return os.path.join(
-            os.path.expanduser("~"), ".config", "autostart", "AutoRewarder.desktop"
+            os.path.expanduser("~"), ".config", "autostart", "autobullshit.desktop"
         )
 
     def _cleanup_legacy_autostart(self):
         """
         Remove pre-per-account autostart entries:
           * HKCU Run / .desktop (the original fire-on-login mechanism)
-          * Single-task `AutoRewarder` schtasks / `autorewarder.timer`
+          * Single-task `autobullshit` schtasks / `autobullshit.timer`
             systemd unit (the v3.3 single-task daily scheduler)
 
         Idempotent — safe to call on every startup. Outcomes are logged
@@ -1283,7 +1198,7 @@ class AutoRewarderAPI:
         candidate = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
         if os.path.exists(candidate):
             python_exe = candidate
-        entry = os.path.join(BASE_DIR, "AutoRewarder.py")
+        entry = os.path.join(BASE_DIR, "autobullshit.py")
         return python_exe, f'"{entry}" --headless --account {account_id}'
 
     def _build_windows_task_xml(self, account_id, run_time, label):
@@ -1310,7 +1225,7 @@ class AutoRewarderAPI:
                 .replace("'", "&apos;")
             )
 
-        description = f"AutoRewarder daily run ({label})"
+        description = f"autobullshit daily run ({label})"
         # Past anchor date — only the HH:MM portion of StartBoundary
         # matters for DaysInterval=1 recurrence.
         start_boundary = f"2025-01-01T{run_time}:00"
@@ -1380,7 +1295,7 @@ class AutoRewarderAPI:
         # schtasks /XML reads the task definition from disk; UTF-16 is
         # the encoding Task Scheduler expects (the XML decl says so and
         # schtasks refuses UTF-8 without a BOM on some Windows builds).
-        fd, xml_path = tempfile.mkstemp(suffix=".xml", prefix="autorewarder-task-")
+        fd, xml_path = tempfile.mkstemp(suffix=".xml", prefix="autobullshit-task-")
         try:
             with os.fdopen(fd, "wb") as fh:
                 fh.write(xml_body.encode("utf-16"))
@@ -1453,14 +1368,14 @@ class AutoRewarderAPI:
             desc_label = label or account_id
             service_file = (
                 "[Unit]\n"
-                f"Description=AutoRewarder daily run ({desc_label})\n\n"
+                f"Description=autobullshit daily run ({desc_label})\n\n"
                 "[Service]\n"
                 "Type=oneshot\n"
                 f"ExecStart={cmd}\n"
             )
             timer_file = (
                 "[Unit]\n"
-                f"Description=Run AutoRewarder daily ({desc_label})\n\n"
+                f"Description=Run autobullshit daily ({desc_label})\n\n"
                 "[Timer]\n"
                 f"OnCalendar=*-*-* {run_time}:00\n"
                 "Persistent=true\n"
@@ -2599,9 +2514,9 @@ class AutoRewarderAPI:
 
         try:
             if daily_only:
-                self.log("Starting AutoRewarder (Daily tasks only)...")
+                self.log("Starting autobullshit (Daily tasks only)...")
             else:
-                self.log("Starting AutoRewarder (Edge Edition)...")
+                self.log("Starting autobullshit (Edge Edition)...")
             if self._webview_window:
                 try:
                     self._webview_window.evaluate_js(
@@ -2645,29 +2560,6 @@ class AutoRewarderAPI:
                 self.log("Stopped.")
             else:
                 self.log("Done!")
-
-                # Register completed runs for the GitHub star prompt
-                completed_activity = (
-                    self._session_counts.get("pc", 0) > 0
-                    or self._session_counts.get("mobile", 0) > 0
-                    or self._session_counts.get("cards", 0) > 0
-                    or self._session_counts.get("earn", 0) > 0
-                    or self._session_counts.get("quests", 0) > 0
-                )
-
-                if record_session and completed_activity:
-                    try:
-                        before = self.global_settings.get_star_prompt_state()
-
-                        if before["star_prompt_status"] != "pending":
-                            after = self.global_settings.register_successful_run()
-
-                            if after["star_prompt_status"] == "pending":
-                                self._notify_star_prompt()
-                    except OSError as e:
-                        self.log(
-                            f"[WARNING] Failed to update GitHub star prompt state: {e}"
-                        )
 
                 if self.account_meta is not None:
                     try:
@@ -2752,16 +2644,6 @@ class AutoRewarderAPI:
                 )
             except Exception:
                 pass
-
-    def _notify_star_prompt(self):
-        """Ask the GUI (if attached) to show the GitHub star prompt."""
-        if self._webview_window:
-            try:
-                self._webview_window.evaluate_js(
-                    "typeof show_star_prompt === 'function' && show_star_prompt()"
-                )
-            except Exception as e:
-                self.log(f"[WARNING] Failed to show star prompt: {e}")
 
     def _run_daily_only(self):
         """

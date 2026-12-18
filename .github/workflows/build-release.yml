@@ -72,21 +72,21 @@ jobs:
       - name: Build Portable Windows ZIP
         shell: pwsh
         run: |
-          pyinstaller --noconfirm --clean AutoRewarder_Portable.spec
+          pyinstaller --noconfirm --clean autobullshit_portable.spec
           New-Item -ItemType Directory -Force -Path staging_portable/config | Out-Null
-          Copy-Item dist/AutoRewarder.exe staging_portable/
-          Compress-Archive -Path staging_portable/* -DestinationPath AutoRewarder-windows.zip -Force
+          Copy-Item dist/autobullshit.exe staging_portable/
+          Compress-Archive -Path staging_portable/* -DestinationPath autobullshit-windows.zip -Force
           Remove-Item -Recurse -Force build, dist, staging_portable
 
       - name: Build Windows Installer (Inno Setup)
         shell: pwsh
         run: |
-          pyinstaller --noconfirm --clean AutoRewarder.spec
+          pyinstaller --noconfirm --clean autobullshit.spec
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) {
             choco install innosetup -y
           }
-          & $iscc AutoRewarder.iss
+          & $iscc autobullshit.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload Windows Artifacts
@@ -94,8 +94,8 @@ jobs:
         with:
           name: windows-artifacts
           path: |
-            AutoRewarder-windows.zip
-            dist/AutoRewarder-Setup.exe
+            autobullshit-windows.zip
+            dist/autobullshit-Setup.exe
 
   build-linux:
     needs: quality-gate
@@ -119,16 +119,16 @@ jobs:
 
       - name: Build Linux Tarball
         run: |
-          pyinstaller --noconfirm --clean AutoRewarder_Portable.spec
+          pyinstaller --noconfirm --clean autobullshit_portable.spec
           mkdir -p staging_linux/config
-          cp dist/AutoRewarder staging_linux/
-          tar -czf AutoRewarder-linux.tar.gz -C staging_linux .
+          cp dist/autobullshit staging_linux/
+          tar -czf autobullshit-linux.tar.gz -C staging_linux .
 
       - name: Upload Linux Artifact
         uses: actions/upload-artifact@v4
         with:
           name: linux-artifacts
-          path: AutoRewarder-linux.tar.gz
+          path: autobullshit-linux.tar.gz
 
   release:
     needs: [build-windows, build-linux]

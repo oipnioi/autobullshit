@@ -1,7 +1,7 @@
 """
-AutoRewarder: A Python package to automate Microsoft Rewards.
+autobullshit: A Python package to automate Microsoft Rewards.
 """
 
-from .api import AutoRewarderAPI
+from .api import AutoBullshitAPI
 
-__all__ = ["AutoRewarderAPI"]
+__all__ = ["AutoBullshitAPI"]

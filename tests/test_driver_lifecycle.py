@@ -6,12 +6,12 @@ from tests._test_env import ensure_stub_modules
 
 ensure_stub_modules()
 
-from src.api import AutoRewarderAPI  # noqa: E402
+from src.api import AutoBullshitAPI  # noqa: E402
 
 
 class TestDriverLifecycle(unittest.TestCase):
     def _make_api(self):
-        api = AutoRewarderAPI.__new__(AutoRewarderAPI)
+        api = AutoBullshitAPI.__new__(AutoBullshitAPI)
         api._run_lock = threading.Lock()
         api._balance_lock = threading.Lock()
         api._stop_event = threading.Event()

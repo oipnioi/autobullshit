@@ -1,21 +1,21 @@
 """
-AutoRewarder headless / scheduled runner (multi-account aware).
+autobullshit headless / scheduled runner (multi-account aware).
 
 Launched automatically by the OS autostart entry (written by the Settings
 toggle "Start with Windows/Linux"): both on Windows (HKCU Run) and Linux
-(~/.config/autostart/AutoRewarder.desktop). Reads each account's schedule
-from its meta.json and drives `AutoRewarderAPI.main(pc_count, mobile_count)`
+(~/.config/autostart/autobullshit.desktop). Reads each account's schedule
+from its meta.json and drives `AutoBullshitAPI.main(pc_count, mobile_count)`
 without bringing up the pywebview GUI.
 
 Usage examples:
     # Fire every enabled schedule sequentially (this is what autostart does):
-    python AutoRewarder.py --headless
+    python autobullshit.py --headless
 
     # Target a single account by id or label:
-    python AutoRewarder.py --headless --account <id-or-label>
+    python autobullshit.py --headless --account <id-or-label>
 
     # Override PC / Mobile counts on the fly (only with --account):
-    python AutoRewarder.py --headless --account Alice --pc 10 --mobile 5
+    python autobullshit.py --headless --account Alice --pc 10 --mobile 5
 """
 
 import argparse
@@ -26,7 +26,7 @@ import sys
 import time
 from datetime import date, datetime
 
-from src.api import AutoRewarderAPI
+from src.api import AutoBullshitAPI
 from src.accounts import AccountMetaManager
 from src.config import LOG_FILE_PATH, LOG_MAX_SIZE
 
@@ -97,7 +97,7 @@ def _run_once(api, pc, mobile, account_log):
     Single burst: PC then Mobile, all in one go.
 
     Args:
-        api: AutoRewarderAPI instance (must already be headless-configured)
+        api: AutoBullshitAPI instance (must already be headless-configured)
         pc: number of PC queries to run
         mobile: number of Mobile queries to run
         account_log: logger function for the current account
@@ -119,7 +119,7 @@ def _run_scheduled(api, pc, mobile, duration_hours, queries_per_hour, account_lo
     pattern doesn't look scripted.
 
     Args:
-        api: AutoRewarderAPI instance (must already be headless-configured)
+        api: AutoBullshitAPI instance (must already be headless-configured)
         pc: total PC queries to run
         mobile: total Mobile queries to run
         duration_hours: how many hours to spread the queries across
@@ -208,14 +208,6 @@ def _run_scheduled(api, pc, mobile, duration_hours, queries_per_hour, account_lo
 
     try:
         api._record_session_stats()
-        completed_activity = any(
-            api._session_counts.get(k, 0) > 0
-            for k in ("pc", "mobile", "cards", "earn", "quests")
-        )
-        if completed_activity:
-            before = api.global_settings.get_star_prompt_state()
-            if before["star_prompt_status"] != "pending":
-                api.global_settings.register_successful_run()
     except Exception as e:
         account_log(f"[WARNING] Failed to record CLI session stats: {e}")
 
@@ -229,12 +221,12 @@ def _run_scheduled(api, pc, mobile, duration_hours, queries_per_hour, account_lo
 
 def _create_headless_api():
     """
-    Build an AutoRewarderAPI bound to the console logger and force hide_browser.
+    Build an AutoBullshitAPI bound to the console logger and force hide_browser.
 
     Returns:
-        AutoRewarderAPI: a ready-to-run API instance with no GUI
+        AutoBullshitAPI: a ready-to-run API instance with no GUI
     """
-    api = AutoRewarderAPI()
+    api = AutoBullshitAPI()
     # Replace the GUI-bound logger with our console one.
     api.log = console_log
     api._safe_log = console_log
@@ -264,7 +256,7 @@ def _resolve_account(api, token):
     Resolve an --account argument (id or label) to an account entry, or None.
 
     Args:
-        api: AutoRewarderAPI instance (must already be headless-configured)
+        api: AutoBullshitAPI instance (must already be headless-configured)
         token: the --account argument to resolve
 
     Returns:
@@ -304,7 +296,7 @@ def _run_account(api, acc, pc_override=None, mobile_override=None, force=False):
     already triggered today unless `force=True`.
 
     Args:
-        api: AutoRewarderAPI instance (must already be headless-configured)
+        api: AutoBullshitAPI instance (must already be headless-configured)
         acc: account dict from api.account_manager.list()
         pc_override: if not None, ignore schedule and run this many PC queries
         mobile_override: if not None, ignore schedule and run this many Mobile queries
@@ -387,7 +379,7 @@ def _run_account(api, acc, pc_override=None, mobile_override=None, force=False):
 def main():
     """Parse CLI args and run scheduled or targeted accounts."""
     parser = argparse.ArgumentParser(
-        description="AutoRewarder headless / scheduled runner (multi-account aware)"
+        description="autobullshit headless / scheduled runner (multi-account aware)"
     )
     parser.add_argument(
         "--account",

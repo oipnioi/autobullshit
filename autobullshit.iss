@@ -1,13 +1,12 @@
 [Setup]
-AppName=AutoRewarder
-AppId=AutoRewarder
+AppName=autobullshit
+AppId=autobullshit
 AppVersion=4.4
-AppPublisher=Sino Safarov
-AppPublisherURL=https://github.com/safarsin
-DefaultDirName={pf}\AutoRewarder
-DefaultGroupName=AutoRewarder
+AppPublisher=autobullshit
+DefaultDirName={pf}\autobullshit
+DefaultGroupName=autobullshit
 OutputDir=dist
-OutputBaseFilename=AutoRewarder-Setup
+OutputBaseFilename=autobullshit-Setup
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=admin
@@ -20,25 +19,22 @@ LicenseFile=LICENSE
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "dist\AutoRewarder\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\autobullshit\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\AutoRewarder"; Filename: "{app}\AutoRewarder.exe"; IconFilename: "{app}\AutoRewarder.exe"
+Name: "{group}\autobullshit"; Filename: "{app}\autobullshit.exe"; IconFilename: "{app}\autobullshit.exe"
 Name: "{group}\Uninstall"; Filename: "{uninstallexe}"; Tasks: not startmenu
-Name: "{commondesktop}\AutoRewarder"; Filename: "{app}\AutoRewarder.exe"; Tasks: desktopicon
+Name: "{commondesktop}\autobullshit"; Filename: "{app}\autobullshit.exe"; Tasks: desktopicon
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional tasks:"
 Name: "startmenu"; Description: "Create Start Menu shortcut"; GroupDescription: "Additional tasks:"
 
 [Run]
-Filename: "{app}\AutoRewarder.exe"; Description: "Launch AutoRewarder"; Flags: nowait postinstall skipifsilent
-Filename: "https://github.com/safarsin/AutoRewarder/blob/main/USER_GUIDE.md"; Description: "Read User Guide on GitHub"; Flags: shellexec nowait postinstall
-Filename: "https://github.com/safarsin/AutoRewarder"; Description: "Open GitHub repository (leave a star if you find this app useful)"; Flags: shellexec nowait postinstall skipifsilent unchecked
-Filename: "https://buymeacoffee.com/safarsin"; Description: "Support development (Buy me a coffee)"; Flags: shellexec nowait postinstall skipifsilent unchecked
+Filename: "{app}\autobullshit.exe"; Description: "Launch autobullshit"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-Type: dirifempty; Name: "{userappdata}\AutoRewarder"
+Type: dirifempty; Name: "{userappdata}\autobullshit"
 
 [Code]
 procedure ExitSetupWithError(ErrorMsg: String);
@@ -95,7 +91,7 @@ begin
 
   if not Result then
   begin
-    ExitSetupWithError('AutoRewarder requires the following:' + #13#10#13#10 + ErrorMsg + #13#10 +
+    ExitSetupWithError('autobullshit requires the following:' + #13#10#13#10 + ErrorMsg + #13#10 +
                        'Please install the required software and try again.');
   end;
 end;
@@ -105,7 +101,7 @@ begin
   if not CheckDependencies then
     Abort;
 
-  MsgBox('AutoRewarder will be installed.' + #13#10#13#10 +
+  MsgBox('autobullshit will be installed.' + #13#10#13#10 +
          'System Requirements:' + #13#10 +
          '• Windows 10 or later' + #13#10 +
          '• Microsoft Edge' + #13#10 +

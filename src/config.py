@@ -1,8 +1,8 @@
 """
-Configuration module for AutoRewarder.
+Configuration module for autobullshit.
 
-This module defines constants and paths used throughout the AutoRewarder application,
-such as version information, repository details, platform-specific directories,
+This module defines constants and paths used throughout the autobullshit application,
+such as version information, platform-specific directories,
 and helpers to resolve per-account file paths (Edge profile, history, status, meta).
 """
 
@@ -11,7 +11,6 @@ import platform
 import sys
 
 CURRENT_VERSION = "v4.4"
-REPO = "safarsin/AutoRewarder"
 
 PLATFORM_NAME = platform.system()
 
@@ -21,12 +20,12 @@ APP_DIR = ""
 
 # Get Linux app directory
 if PLATFORM_NAME == "Linux":
-    APP_DIR = os.path.expanduser("~/.local/share/AutoRewarder")
+    APP_DIR = os.path.expanduser("~/.local/share/autobullshit")
 
 # Get Windows app directory
 elif PLATFORM_NAME == "Windows":
     APP_DIR = os.path.join(
-        os.environ["USERPROFILE"], "AppData", "Local", "AutoRewarder"
+        os.environ["USERPROFILE"], "AppData", "Local", "autobullshit"
     )
 
 # Quit on invalid platform
@@ -69,7 +68,7 @@ LEGACY_EDGE_PROFILE_PATH = os.path.join(APP_DIR, "EdgeProfile")
 LEGACY_HISTORY_FILE_PATH = os.path.join(APP_DIR, "history.json")
 LEGACY_STATUS_FILE_PATH = os.path.join(APP_DIR, "status.json")
 
-# Rotating background log written by AutoRewarder_CLI.py (headless mode).
+# Rotating background log written by autobullshit_cli.py (headless mode).
 LOG_FILE_PATH = os.path.join(APP_DIR, "background_log.txt")
 # Size threshold in bytes; when exceeded, the log file is deleted and recreated.
 LOG_MAX_SIZE = 6 * 1024 * 1024  # 6 MB

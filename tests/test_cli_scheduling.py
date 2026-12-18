@@ -5,13 +5,13 @@ from tests._test_env import ensure_stub_modules
 
 ensure_stub_modules()
 
-import AutoRewarder_CLI as cli  # noqa: E402
-from src.api import AutoRewarderAPI  # noqa: E402
+import autobullshit_cli as cli  # noqa: E402
+from src.api import AutoBullshitAPI  # noqa: E402
 
 
 class TestCliScheduling(unittest.TestCase):
     def test_rebuild_account_context_in_memory_does_not_write_settings(self):
-        api = AutoRewarderAPI.__new__(AutoRewarderAPI)
+        api = AutoBullshitAPI.__new__(AutoBullshitAPI)
         api.account_manager = MagicMock()
         api.account_manager.current_id.return_value = "acc_default"
         api.hide_browser = True
@@ -55,7 +55,7 @@ class TestCliScheduling(unittest.TestCase):
         api.main.side_effect = fake_main
         logs = []
 
-        with patch("AutoRewarder_CLI.time.sleep"):
+        with patch("autobullshit_cli.time.sleep"):
             cli._run_scheduled(
                 api,
                 pc=12,
@@ -72,7 +72,6 @@ class TestCliScheduling(unittest.TestCase):
             self.assertFalse(call.kwargs.get("record_session", True))
 
         api._record_session_stats.assert_called_once()
-        api.global_settings.register_successful_run.assert_called_once()
 
 
 if __name__ == "__main__":

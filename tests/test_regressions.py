@@ -12,7 +12,7 @@ ensure_stub_modules()
 from src.accounts.manager import AccountManager  # noqa: E402
 from src.accounts.meta import AccountMetaManager  # noqa: E402
 from src.accounts.settings import UNREADABLE  # noqa: E402
-from src.api import AutoRewarderAPI  # noqa: E402
+from src.api import AutoBullshitAPI  # noqa: E402
 from src.dailytasks.runner import DailySet  # noqa: E402
 
 
@@ -60,7 +60,7 @@ class TestRegressions(unittest.TestCase):
             self.assertFalse(res["first_setup_done"])
 
     def test_api_stop_driver_sets_stop_event_and_quits_driver(self):
-        api = AutoRewarderAPI.__new__(AutoRewarderAPI)
+        api = AutoBullshitAPI.__new__(AutoBullshitAPI)
         api._stop_event = threading.Event()
         mock_driver = MagicMock()
         api._driver = mock_driver
@@ -72,7 +72,7 @@ class TestRegressions(unittest.TestCase):
         self.assertIsNone(api._driver)
 
     def test_first_setup_releases_run_lock_when_setup_driver_raises(self):
-        api = AutoRewarderAPI.__new__(AutoRewarderAPI)
+        api = AutoBullshitAPI.__new__(AutoBullshitAPI)
         api._run_lock = threading.Lock()
         api.log = MagicMock()
         api.account_manager = MagicMock()

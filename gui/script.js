@@ -1,5 +1,5 @@
 // =========================================================================
-// AutoRewarder — UI script
+// autobullshit — UI script
 // =========================================================================
 
 let accountsCache = [];
@@ -48,130 +48,6 @@ function show_toast(message, type, opts) {
   container.appendChild(toast);
 
   if (duration > 0) setTimeout(dismiss, duration);
-}
-
-function show_star_prompt() {
-  const container = document.getElementById('toast_container');
-  if (!container) return;
-
-  if (document.querySelector('.star-prompt-toast')) return;
-
-  const toast = document.createElement('div');
-  toast.className = 'toast info star-prompt-toast';
-
-  toast.innerHTML = `
-    <div class="toast-msg">
-      <strong>Enjoying AutoRewarder?</strong>
-      <div>
-        Consider leaving a star on GitHub! It really helps the project grow and supports future updates.
-      </div>
-      <div class="star-prompt-actions">
-        <button class="star-prompt-star">Leave a star</button>
-        <button class="star-prompt-later">Later</button>
-        <button class="star-prompt-disable">Don't show again</button>
-      </div>
-    </div>
-    <button class="toast-close" aria-label="Dismiss">&times;</button>
-  `
-  container.appendChild(toast);
-
-  toast.querySelector('.toast-close').addEventListener(
-    'click',
-    () => handle_star_prompt_later(toast)
-  );
-
-  toast.querySelector('.star-prompt-star').addEventListener(
-    'click',
-    () => handle_star_prompt_star(toast)
-  );
-
-  toast.querySelector('.star-prompt-later').addEventListener(
-    'click',
-    () => handle_star_prompt_later(toast)
-  );
-
-  toast.querySelector('.star-prompt-disable').addEventListener(
-    'click',
-    () => handle_star_prompt_disable(toast)
-  );
-}
-
-function close_star_prompt(toast) {
-  toast.classList.add('hiding');
-  toast.addEventListener('animationend', () => toast.remove(), { once: true });
-};
-
-async function handle_star_prompt_star(toast) {
-  try {
-    const opened = await pywebview.api.open_link(aboutRepoUrl);
-
-    if (!opened) {
-      show_toast('Could not open GitHub.', 'error');
-      return;
-    }
-
-    const ok = await pywebview.api.disable_star_prompt();
-
-    if (!ok) {
-      show_toast('Could not save star prompt preference.', 'error');
-      return;
-    }
-  } catch (error) {
-    show_toast('Could not open GitHub.', 'error');
-    return;
-  }
-
-  close_star_prompt(toast);
-}
-
-async function handle_star_prompt_later(toast) {
-  try {
-    const ok = await pywebview.api.postpone_star_prompt();
-
-    if (!ok) {
-      show_toast('Could not postpone the reminder.', 'error');
-      return;
-    }
-  } catch (error) {
-    show_toast('Could not postpone the reminder.', 'error');
-    return;
-  }
-
-  close_star_prompt(toast);
-}
-
-async function handle_star_prompt_disable(toast) {
-  try {
-    const ok = await pywebview.api.disable_star_prompt();
-
-    if (!ok) {
-      show_toast('Could not disable the star prompt.', 'error');
-      return;
-    }
-  } catch (error) {
-    show_toast('Could not disable the star prompt.', 'error');
-    return;
-  }
-
-  close_star_prompt(toast);
-}
-
-async function check_star_prompt() {
-  if (
-    !window.pywebview ||
-    !pywebview.api ||
-    typeof pywebview.api.get_star_prompt_state !== 'function'
-  ) { return; }
-
-  try {
-    const state = await pywebview.api.get_star_prompt_state();
-
-    if (state && state.star_prompt_status === 'pending') {
-      show_star_prompt();
-    }
-  } catch (error) {
-    show_toast('Could not load the GitHub star reminder.', 'error');
-  }
 }
 
 // =========================================================================
@@ -792,7 +668,6 @@ let settingsActivePanel = 'general';
 // disabled and save_settings() refuses to run, so stale or default field
 // values can never be persisted.
 let settingsLoaded = false;
-let aboutRepoUrl = 'https://github.com/safarsin/AutoRewarder';
 
 function account_panel_id(accountId) {
   return 'acc:' + accountId;
@@ -905,7 +780,7 @@ function open_settings_modal(panelId) {
     } else {
       startupRow.classList.remove('row-disabled');
       startupToggle.disabled = false;
-      startupHint.textContent = "Automatically run AutoRewarder in the background at each account's scheduled time.";
+      startupHint.textContent = "Automatically run autobullshit in the background at each account's scheduled time.";
     }
 
     // Close-to-tray toggle — default to true if the API failed.
@@ -1532,16 +1407,15 @@ function render_about_panel(info) {
   const version = document.getElementById('about_version');
   const dir = document.getElementById('about_app_dir');
   const status = document.getElementById('about_status');
-  if (version) version.textContent = 'AutoRewarder ' + (info.version || '');
+  if (version) version.textContent = 'autobullshit ' + (info.version || '');
   if (dir) {
     dir.textContent = info.app_dir || '—';
     dir.title = info.app_dir || '';
   }
   if (status) {
     status.className = 'about-status';
-    status.textContent = 'Updates are checked once at launch.';
+    status.textContent = 'Microsoft Rewards automation.';
   }
-  if (info.repo_url) aboutRepoUrl = String(info.repo_url);
 }
 
 function about_check_updates() {
@@ -2094,8 +1968,6 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // About panel actions.
-  const aboutCheck = document.getElementById('aboutCheckUpdates');
-  if (aboutCheck) aboutCheck.addEventListener('click', about_check_updates);
   const aboutFolder = document.getElementById('aboutOpenFolder');
   if (aboutFolder) {
     aboutFolder.addEventListener('click', () => {
@@ -2104,8 +1976,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
   }
-  const aboutGithub = document.getElementById('aboutGithub');
-  if (aboutGithub) aboutGithub.addEventListener('click', () => pywebview.api.open_link(aboutRepoUrl));
 
   // Generic modal wiring.
   const modalConfirm = document.getElementById('modal_confirm');
@@ -2165,5 +2035,5 @@ window.addEventListener('pywebviewready', function() {
 
   refresh_account_ui();
   start_loader();
-  check_star_prompt();
+
 });

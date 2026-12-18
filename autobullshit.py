@@ -1,18 +1,18 @@
 """
-Main entry point for the AutoRewarder application.
+Main entry point for the autobullshit application.
 
 By default this script launches the desktop GUI (pywebview). When invoked
 with the `--headless` flag — typically by the OS-level autostart entry
 that the "Start with Windows/Linux" toggle installs — it delegates to
-`AutoRewarder_CLI.main()`, which drives scheduled runs for every enabled
+`autobullshit_cli.main()`, which drives scheduled runs for every enabled
 account without bringing up a window.
 
 Usage:
     # GUI:
-    python AutoRewarder.py
+    python autobullshit.py
 
     # Headless / scheduled:
-    python AutoRewarder.py --headless [--account <id-or-label>]
+    python autobullshit.py --headless [--account <id-or-label>]
 """
 
 import argparse
@@ -33,7 +33,7 @@ if __name__ == "__main__":
         if "--headless" in sys.argv:
             sys.argv.remove("--headless")
 
-        from AutoRewarder_CLI import main as headless_main
+        from autobullshit_cli import main as headless_main
 
         headless_main()
         sys.exit(0)
@@ -42,12 +42,12 @@ if __name__ == "__main__":
     # pay for the pywebview import cost.
     import webview
 
-    from src.api import AutoRewarderAPI
+    from src.api import AutoBullshitAPI
     from src.config import GUI_DIR, ASSETS_DIR
 
-    api = AutoRewarderAPI()
+    api = AutoBullshitAPI()
     window = webview.create_window(
-        title="AutoRewarder",
+        title="autobullshit",
         url=os.path.join(GUI_DIR, "index.html"),
         js_api=api,
         width=680,
@@ -55,7 +55,7 @@ if __name__ == "__main__":
         resizable=False,
         background_color="#0b0d12",
     )
-    api.set_window(window)  # pass window reference to AutoRewarderAPI for logging
+    api.set_window(window)  # pass window reference to AutoBullshitAPI for logging
 
     # Secondary windows (History, Statistics) are independent pywebview windows.
     # pywebview keeps the process alive as long as ANY window is open, so once
@@ -135,7 +135,7 @@ if __name__ == "__main__":
             pystray.MenuItem("Open", on_show, default=True),
             pystray.MenuItem("Exit", on_exit),
         )
-        icon = pystray.Icon("AutoRewarder", image, "AutoRewarder", menu)
+        icon = pystray.Icon("autobullshit", image, "autobullshit", menu)
         app_window.events.closing += on_closing
         icon.run_detached()
         return icon
