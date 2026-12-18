@@ -2573,6 +2573,12 @@ class AutoBullshitAPI:
                             self.account_meta.set_schedule(current_schedule)
                     except Exception as e:
                         self.log(f"[WARNING] Failed to update deduplication date: {e}")
+        except Exception as e:
+            import traceback
+
+            self.log(f"[ERROR] Run failed: {e}")
+            traceback.print_exc()
+            self.stop_driver()
         finally:
             # Persist this run's activity + balance before unlocking, so a
             # GUI refresh triggered by enable_start_button() reads fresh stats.
@@ -2777,9 +2783,16 @@ class AutoBullshitAPI:
         )
 
         if not queries:
-            from .utils import humanize_queries
+            try:
+                from .utils import humanize_queries
 
-            return humanize_queries(static)
+                return humanize_queries(static)
+            except Exception as e:
+                self.log(
+                    f"[WARNING] Query humanization failed ({e}); "
+                    "using unaugmented static queries."
+                )
+                return static
 
         seen = set(queries)
         extra = [q for q in static if q not in seen][: count - len(queries)]

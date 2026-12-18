@@ -89,6 +89,54 @@ class TestRegressions(unittest.TestCase):
         self.assertFalse(ok)
         self.assertFalse(api._run_lock.locked())
 
+    def test_main_logs_error_and_releases_lock_on_unexpected_exception(self):
+        api = AutoBullshitAPI.__new__(AutoBullshitAPI)
+        api._run_lock = threading.Lock()
+        api._stop_event = threading.Event()
+        api._webview_window = MagicMock()
+        api._active_account_id = "acc1"
+        api.account_manager = MagicMock()
+        api.account_manager.current_id.return_value = "acc1"
+        api.account_meta = MagicMock()
+        api.account_meta.is_first_setup_done.return_value = True
+        api.account_meta.get_schedule.return_value = {}
+        api.global_settings = MagicMock()
+        api.global_settings.get_manual_search_delay.return_value = (4.0, 10.0)
+        api.log = MagicMock()
+        api._record_session_stats = MagicMock()
+        api.stop_driver = MagicMock()
+        api._run_phase = MagicMock(side_effect=RuntimeError("gdown metadata missing"))
+
+        api.main(10, 0)
+
+        self.assertFalse(api._run_lock.locked())
+        api._webview_window.evaluate_js.assert_any_call("enable_start_button()")
+        logged = " ".join(str(c.args[0]) for c in api.log.call_args_list)
+        self.assertIn("[ERROR]", logged)
+
+    def test_build_queries_falls_back_when_humanize_queries_raises(self):
+        api = AutoBullshitAPI.__new__(AutoBullshitAPI)
+        api.log = MagicMock()
+        api.global_settings = MagicMock()
+        api.global_settings.get_llm_config.return_value = {"use_llm_queries": False}
+        api.search_engine = MagicMock()
+        api.search_engine.load_queries_from_json.return_value = ["q1", "q2"]
+
+        with patch("src.utils.humanize_queries", side_effect=RuntimeError("no gdown")):
+            queries = api._build_queries(2)
+
+        self.assertEqual(queries, ["q1", "q2"])
+        logged = " ".join(str(c.args[0]) for c in api.log.call_args_list)
+        self.assertIn("[WARNING]", logged)
+
+    def test_pyinstaller_specs_include_gdown_metadata(self):
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        for spec_name in ("autobullshit.spec", "autobullshit_portable.spec"):
+            with open(os.path.join(root, spec_name), "r", encoding="utf-8") as f:
+                content = f.read()
+            self.assertIn("copy_metadata", content)
+            self.assertIn("copy_metadata('gdown')", content)
+
 
 if __name__ == "__main__":
     unittest.main()
