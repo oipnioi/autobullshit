@@ -66,7 +66,6 @@ First Setup creates a dedicated Edge profile for each account. This keeps it sep
 2. Enter a name for the account
 3. Microsoft Edge opens. Sign in to the Rewards account for this profile.
 
-<img src="assets/screenshots/new_sign_in/sign_in_2.png" width="400">
 
 4. Close the browser window when done
 5. The account will show as **Ready**
@@ -79,21 +78,15 @@ Adding another account is slightly different, so please follow these steps:
 2. Enter a name for the new account
 3. Microsoft Edge opens again, but this time it will suggest you automatically sign in. Do NOT accept the sign-in prompt. Instead, click **No, thanks** or **x**.
 
-<img src="assets/screenshots/new_sign_in/sign_in_3.png" width="400">
 
 4. Then click the profile icon in the top right corner of Edge and choose **Add new account**.
 
-<img src="assets/screenshots/new_sign_in/sign_in_4.png" width="400">
-<img src="assets/screenshots/new_sign_in/sign_in_5.png" width="400">
 
 5. After signing in to the new account, the profile tab should look like this:
 
-<img src="assets/screenshots/new_sign_in/sign_in_6.png" width="400">
 
 6. Make sure you see the new account here. If you see the old account, click **Sign out** and sign in with the new account. If you see the new one, just refresh the page and it should show as signed in.
 
-<img src="assets/screenshots/new_sign_in/sign_in_2.png" width="400">
-<img src="assets/screenshots/new_sign_in/sign_in_1.png" width="400">
 
 > [!IMPORTANT]
 > Go to the Rewards dashboard and accept terms and cookies for the new account to make sure it's fully set up.
@@ -270,7 +263,6 @@ For background runs (Autostart or CLI mode) where there's no visible window, use
 3. If it's there, the bot is active.
 4. To stop the bot, right-click `autobullshit.exe` and select **End task**.
 
-<img src="assets/screenshots/tasks.jpg" width="400">
 
 > [!NOTE]
 > If you see the process using some CPU and Network, it means it's currently performing searches.

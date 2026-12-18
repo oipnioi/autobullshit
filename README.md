@@ -60,15 +60,12 @@ See the [Development Setup](#development-setup-for-developers) section.
 
 | App Demo |
 | :---: |
-|<img src="assets/screenshots/app_demo_v4.4.gif">|
 
 | Perform Searches | Visual Search |
 | :---: | :---: |
-| <img src="assets/screenshots/perform_searches_v4.4.gif"> | <img src="assets/screenshots/visual_search_demo_v4.2.gif"> |
 
 | Daily Sets (New Dashboard) & Claim action | Tab Switching |
 | :---: | :---: |
-| <img src="assets/screenshots/daily_sets_demo_v4.0.gif"> | <img src="assets/screenshots/tab_perform.gif"> |
 
 <details>
   <summary><b>View Legacy Dashboard Demo (click to expand)</b></summary>
@@ -77,7 +74,6 @@ See the [Development Setup](#development-setup-for-developers) section.
 
   | Daily Sets (Legacy Dashboard) |
   | :---: |
-  | <img src="assets/screenshots/daily_set.gif"> |
 
 </details>
 
@@ -85,23 +81,18 @@ See the [Development Setup](#development-setup-for-developers) section.
 
 | Main Window | General Settings |
 | :---: | :---: |
-| <img src="assets/screenshots/main_window_v4.4.jpg"> | <img src="assets/screenshots/settings_general_v4.4.jpg"> |
 
 | Daily Tasks Settings | Search Terms Settings  |
 | :---: | :---: |
-| <img src="assets/screenshots/settings_daily_tasks_v4.4.jpg"> | <img src="assets/screenshots/settings_search_terms_v4.4.jpg"> |
 
 | Settings: Accounts | Account Management |
 | :---: | :---: |
-| <img src="assets/screenshots/settings_accounts_v4.4.jpg"> |<img src="assets/screenshots/account_management_v4.4.jpg"> |
 
 | About | Background Logs |
 | :---: | :---: |
-| <img src="assets/screenshots/settings_about_v4.4.jpg"> | <img src="assets/screenshots/background_logs_v4.4.jpg"> |
 
 | History | Statistics Dashboard |
 | :---: | :---: |
-| <img src="assets/screenshots/history_window.png"> | <img src="assets/screenshots/stats_v4.0.jpg"> |
 
 ---
 
@@ -315,7 +306,6 @@ autobullshit/
 │   ├── icon.png               # App icon (for Linux)
 │   ├── queries.json           # Search query dataset
 │   ├── visual_search_assets/  # Visual search assets
-│   └── screenshots/           # Screenshots and GIFs for documentation
 ├── src/
 │   ├── __init__.py            # Python package initialization
 │   ├── api.py                 # Centralizes all main operations (bridge API exposed to JS)
